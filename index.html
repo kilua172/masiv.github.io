@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест по информатике. Бабин Николае. ИС 3.1</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        
+        .task {
+            background-color: #f9f9f9;
+            font-weight: bold;
+        }
+        
+        .variant {
+            padding-left: 20px;
+        }
+        
+        .answer {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        button {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            padding: 10px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+            transform: scale(1.05);
+        }
+        
+        button.clicked {
+            background-color: #e74c3c !important;
+        }
+        
+        #score {
+            font-weight: bold;
+            color: #27ae60;
+            margin-left: 10px;
+        }
+        
+        .correct {
+            border: 2px solid #27ae60 !important;
+        }
+        
+        .incorrect {
+            border: 2px solid #e74c3c !important;
+        }
+        
+        .developers {
+            margin-top: 30px;
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <h1>Тест по информатике</h1>
+    
+    <div id="questions-container">
+        <!-- Вопросы будут сгенерированы с помощью JavaScript -->
+    </div>
+
+    <button id="check-button">Проверить ответы</button>
+    <div>Правильных ответов: <span id="score">0</span> из 6</div>
+    
+    <p class="developers">
+        Разработчики: Бабин Николае
+    </p>
+
+    <script>
+        // Массив с данными о вопросах
+        const questions = [
+            {
+                id: 1,
+                text: "Автоматическое устройство осуществило перекодировку информационного сообщения на русском языке, первоначально записанного в 16-битном коде Unicode, в 8-битную кодировку КОИ-8. При этом информационное сообщение уменьшилось на 480 бит. Какова длина сообщения в символах?",
+                variants: ["1) 30", "2) 60", "3) 120", "4) 480"],
+                correctAnswer: "2"
+            },
+            {
+                id: 2,
+                text: "Информационное сообщение объемом 450 бит состоит из 150 символов. Каков информационный вес каждого символа этого сообщения?",
+                variants: ["1) 5 бит", "2) 30 бит", "3) 3 бита", "4) 3 байта"],
+                correctAnswer: "3"
+            },
+            {
+                id: 3,
+                text: "Информационное сообщение объемом 3 Кбайта содержит 6144 символа. Сколько символов содержит алфавит, при помощи которого было записано это сообщение?",
+                variants: ["1) 4", "2) 16", "3) 8", "4) 32"],
+                correctAnswer: "3"
+            },
+            {
+                id: 4,
+                text: "Сколько бит информации несет сообщение о том, что из колоды в 32 карты достали даму пик?",
+                variants: ["1) 2 бита", "2) 4 бита", "3) 5 бит", "4) 32 бита"],
+                correctAnswer: "3"
+            },
+            {
+                id: 5,
+                text: "В кодировке Unicode на каждый символ отводится два байта. Определите информационный объем сообщения из 20 символов в этой кодировке.",
+                variants: ["1) 20 бит", "2) 80 бит", "3) 160 бит", "4) 320 бит"],
+                correctAnswer: "4"
+            },
+            {
+                id: 6,
+                text: "Сколько существует различных последовательностей из символов «плюс» и «минус», длиной ровно в пять символов?",
+                variants: ["1) 64", "2) 50", "3) 32", "4) 20"],
+                correctAnswer: "3"
+            }
+        ];
+
+        // Функция для генерации вопросов
+        function generateQuestions() {
+            const container = document.getElementById('questions-container');
+            
+            // Используем цикл для создания каждого вопроса
+            questions.forEach(question => {
+                const table = document.createElement('table');
+                table.id = `q${question.id}`;
+                
+                // Создаем строки таблицы с помощью цикла
+                const rows = [
+                    { cells: 4, content: `<td rowspan="3">${question.id}</td><td colspan="4" class="task">${question.text}</td>` },
+                    { cells: 4, content: question.variants.map(variant => `<td class="variant">${variant}</td>`).join('') },
+                    { cells: 5, content: `<td colspan="5"><input id="a${question.id}" type="text" class="answer" placeholder="Введите номер ответа"></td>` }
+                ];
+                
+                // Создаем строки таблицы
+                rows.forEach(row => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = row.content;
+                    table.appendChild(tr);
+                });
+                
+                container.appendChild(table);
+            });
+        }
+
+        // Функция для проверки ответов
+        function checkAnswers() {
+            let score = 0;
+            
+            // Используем цикл для проверки каждого ответа
+            questions.forEach(question => {
+                const answerId = `a${question.id}`;
+                const questionId = `q${question.id}`;
+                const userAnswer = document.getElementById(answerId).value.trim();
+                const correctAnswer = question.correctAnswer;
+                
+                const questionElement = document.getElementById(questionId);
+                
+                if (userAnswer === correctAnswer) {
+                    questionElement.classList.remove('incorrect');
+                    questionElement.classList.add('correct');
+                    score++;
+                } else {
+                    questionElement.classList.remove('correct');
+                    questionElement.classList.add('incorrect');
+                }
+            });
+            
+            // Обновляем счет
+            document.getElementById('score').textContent = score;
+        }
+
+        // Функция для обработки клика по кнопке
+        function handleButtonClick() {
+            const button = document.getElementById('check-button');
+            button.classList.add('clicked');
+            
+            // Убираем класс через некоторое время
+            setTimeout(() => {
+                button.classList.remove('clicked');
+            }, 500);
+            
+            checkAnswers();
+        }
+
+        // Инициализация при загрузке страницы
+        window.onload = function() {
+            generateQuestions();
+            
+            // Добавляем обработчик события для кнопки
+            const button = document.getElementById('check-button');
+            button.addEventListener('click', handleButtonClick);
+        };
+    </script>
+</body>
+</html>
